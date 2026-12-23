@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+main { max-width: 32rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.6rem; }
+form { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+input, button { font: inherit; padding: 0.4rem 0.7rem; }
+input[type="number"] { width: 6rem; }
+#hint { font-size: 1.3rem; min-height: 1.6em; font-weight: 600; }
+#hint.correct { color: #1b7f3b; }
+#hint.error { color: #b3261e; }
+#leaderboard li { padding: 0.15rem 0; }
+[hidden] { display: none !important; }
