@@ -8,6 +8,13 @@
 </head>
 <body>
   <main>
+    <div id="account" hidden>
+      <a id="sign-in" href="/__platform/login?return_to=/">Sign in</a>
+      <form id="sign-out" method="post" action="/__platform/logout" hidden>
+        <span>Signed in as player <strong id="player"></strong></span>
+        <button type="submit">Sign out</button>
+      </form>
+    </div>
     <h1>Number Guess</h1>
     <p>I'm thinking of a number from 1 to 100. Find it in as few tries as you can.</p>
 

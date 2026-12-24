@@ -69,7 +69,16 @@ $("name-form").addEventListener("submit", async (e) => {
   }
 });
 
+async function showAccount() {
+  const me = await api("GET", "/api/me");
+  $("account").hidden = !me.can_sign_in;
+  $("sign-in").hidden = me.player !== null;
+  $("sign-out").hidden = me.player === null;
+  $("player").textContent = me.player ?? "";
+}
+
 $("again").addEventListener("click", newGame);
 
 api("GET", "/api/leaderboard").then(showLeaderboard).catch(() => {});
+showAccount().catch(() => {});
 newGame().catch((err) => hint(err.message, "error"));

@@ -1,0 +1,2 @@
+# Checks the signed header that says who is signed in. Pinned; see README.md to update.
+PyJWT[crypto]

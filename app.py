@@ -2,7 +2,7 @@
 
 The server picks the number and counts the tries, so nobody can cheat by
 reading the page's code. The 10 best results are kept in memory (they reset
-when the app restarts). Python standard library only: nothing to install.
+when the app restarts). Signing in is optional; sign_in.py checks who it is.
 
 Routes:
     GET  /                          the game page (files in ./public)
@@ -11,6 +11,7 @@ Routes:
     POST /api/games/<id>/guess      {"guess": 50} -> {"result": "higher" | "lower" | "correct", "tries": 1}
     POST /api/games/<id>/name       {"name": "Ada"} after a win -> the leaderboard
     GET  /api/leaderboard           [{"name": "Ada", "tries": 5}, ...]
+    GET  /api/me                    {"can_sign_in": true, "player": "3f2a9c" | null}
 """
 
 from __future__ import annotations
@@ -26,6 +27,8 @@ from dataclasses import dataclass, field
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+import sign_in
 
 LOWEST, HIGHEST = 1, 100
 MAX_GAMES = 10_000  # games kept in memory at once; the oldest go first
@@ -119,6 +122,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(HTTPStatus.OK, b"ok", "text/plain; charset=utf-8")
         elif path == "/api/leaderboard":
             self._json(HTTPStatus.OK, store.leaderboard)
+        elif path == "/api/me":
+            user = sign_in.signed_in_user(self.headers)
+            # A short form of the ID is enough to show. Use the whole ID to store things for someone.
+            self._json(HTTPStatus.OK, {"can_sign_in": sign_in.AVAILABLE, "player": user[:6] if user else None})
         elif path in STATIC_FILES:
             name, content_type = STATIC_FILES[path]
             self._send(HTTPStatus.OK, (PUBLIC / name).read_bytes(), content_type)
